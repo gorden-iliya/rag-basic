@@ -5,6 +5,7 @@ from pathlib import Path
 
 import faiss
 import numpy as np
+from chunkers.chunker_factory import get_chunks_path, get_index_path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -42,12 +43,13 @@ _CACHE = {}
 class DataNotReadyError(Exception):
     pass
 
-def _load(name):
-    if name in _CACHE:
-        return _CACHE[name]
+def _load(name, type):
+    if f"{name}_{type}" in _CACHE:
+        return _CACHE[f"{name}_{type}"]
 
-    index_path = DATA_DIR / f"{name}.faiss"
-    chunks_path = DATA_DIR / f"{name}.json"
+    index_path = get_index_path(name, type)
+    chunks_path = get_chunks_path(name, type)
+
     if not index_path.exists() or not chunks_path.exists():
         raise DataNotReadyError(f"Missing {index_path.name} or {chunks_path.name}")
 
@@ -61,13 +63,13 @@ def _load(name):
     if index.ntotal != len(chunks):
         raise DataNotReadyError(f"{index_path.name} and {chunks_path.name} are out of sync")
 
-    _CACHE[name] = (index, chunks, model_id)
+    _CACHE[f"{name}_{type}"] = (index, chunks, model_id)
 
-    return _CACHE[name]
+    return _CACHE[f"{name}_{type}"]
 
-def search(tool_name, query, top_k=TOP_K):
+def search(tool_name, query, type, top_k=TOP_K):
     """Return [(chunk_in_file, file_name, chunk_text, score), ...] best-first"""
-    index, chunks, model_id = _load(tool_name)
+    index, chunks, model_id = _load(tool_name, type)
 
     # Embed the query with the same model that build the index, or scores are meaningless.
     query_vec = np.array([embed(query, model_id)], dtype="float32")

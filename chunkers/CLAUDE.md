@@ -54,6 +54,50 @@ Splits Markdown by structure. `CHUNK_WORDS = 250` (target size).
 - Use `OVERLAP_WORDS = 50` (inherited from `Chunker`): when a section is split into several chunks, each chunk after the first starts (after the heading path) with the last 50 words of the previous chunk.
 - No overlap across different sections — each heading section starts clean.
 
+### SentenceChunker
+
+Splits markdown by sentences. `CHUNK_WORDS = 250` (target size)
+
+**1. Basic functionality**
+- Split to chunks of 3-8 sentences. this rule can override the 250 word limit (250 is a soft limit)
+- End of a sentence counts as: `.`, `?`, `!`, followed by a whitespace (space or newline) or end of text, at the end of a words section.
+- Rule of thumb should have a min of 3 words that consist of a sentence.
+- use mark down as a context pointer. for example, if a sentence is in a `## <sub-header text>` then insert `# <header text> -> ## <sub-header text>` at the top of the chunk. do not count this addition in the 250 word count as this is a metadata.
+- start a new chunk at every new heading.
+- remove the heading or sub-heading lines from the chunks. they only should appear in the metadata as context pointers.
+- do not chunk the YAML headers of the .md files.
+- for the 50 overlapping words always complete the sentence (250 a is soft limit). the overlap words count toward the 3-8 sentences and and the 250 words.
+- no overlap across headings 
+- A chunk closes once it reaches 250 words. The sentence that crosses 250 is still included if it is ≤ 50 words; otherwise it starts the next chunk.
+- if there are less 3 sentence in a section - allow chunks under 3 sentences.
+- each chunk should contain at least 1 new sentence (non-overlap)
+**2. Overlap**
+Use `OVERLAP_WORDS = 50` (inherited from `CHUNKER`)
+
+### SemanticChunker
+
+Splits markdown by semantic using embedding similarity
+
+**1. Basic process**
+  - Preprocess. resuse the SentenceChunker steps:
+  1. drop the YAML header
+  2. find headings and their paths. Remove heading lines; they only appear in the heading path. use mark down as a context pointer. for example, if a sentence is in a `## <sub-heading text>` then insert `# <heading text> -> ## <sub-heading text>` at the top of the chunk.
+  3. split into sentences
+  4. Every heading starts a new chunk; sentence windows, distances and merges never cross headings.
+  - Embed with a window. Embed each sentence together with its neighbours (sentence i-1, i, i+1) because single sentences, espcially short bullets, create noisy vectors, and a window of ±1 smooths that out.
+  - Measure the distance between neighbours. embed() already returns normalized vectors, so cosine similarity is just the dot product: d[i] = 1 - dot(v[i], v[i+1]).
+  - Compute the threshold once over all distances in the whole document, excluding distances that cross a heading.
+  - Choose breakpoints. Mark a topic change wherever d[i] is unusually high for this document.
+  - Use precentile: break where d[i] is above the 95 precentile.
+  - Group the sentences between breakpoints into chunks.
+  - Enforce size limits. Pure semantic splitting can produce 1-sentence chunks or 600-word chunks. Merge chunks below a minimum into a neighbour, and split chunks above a maximum with SentenceChunker rules.
+  - minimum means 3 sentences and maximum 250 words / 8 sentences, the same as SentenceChunker. the small chunk merges into the previous neighbour. If it's the 1st chunk in the section, merge it into the next one. If the section does not have next chunk, keep it as is.
+  - the chunk text is made of the original sentences, not the windows.
+  - Overlap is the same as the SentenceChunker.
+  - Edge cases: if there is a section with only 1 sentence - make it a chunk instead of calling embed. A document with less than 5 sentences falls back to SentenceChunker. Overwise the percentile is computed over 1-3 distances and means nothing.
+  - Embedding function: use bedrock_client.embed()
+  - testing: Patch `chunkers.semantic_chunker.embed` with fake vectors (`patch.object`); never call Bedrock in unit tests.
+
 Callers:
 - `rag_data_populate.py` iterates over **every** `ChunkType`, calls `ChunkerFactory(chunk_type).make_chunks(file_text)` per handbook file, then embeds the chunks via Bedrock. So a stub chunker returning `None` will crash the populate script — every chunker must return a `list[str]`. Note the script currently writes each chunk type to the same `data/handbook.faiss` / `handbook.json`, so the last type wins.
 - `rag_data_populate.py` still contains its own `chunk_words()` duplicate of `BasicChunker`'s logic.

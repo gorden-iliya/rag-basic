@@ -4,13 +4,12 @@ from pathlib import Path
 
 import faiss 
 import numpy as np
-from chunkers.chunker_factory import ChunkerFactory, ChunkType
+from chunkers.chunker_factory import ChunkerFactory, ChunkType, get_chunks_path, get_index_path
 from bedrock_client import EMBEDDING_DIM, embed, embedding_model_id
 
 ROOT = Path(__file__).resolve().parent
 HANDBOOK_DIR = ROOT / "data" / "handbook"
-INDEX_PATH = ROOT / "data" / "handbook.faiss"
-CHUNKS_PATH = ROOT / "data" / "handbook.json"
+
 
 CHUNK_WORDS = 250
 OVERLAP_WORDS = 50
@@ -52,11 +51,16 @@ def main():
         index = faiss.IndexFlatIP(EMBEDDING_DIM)
         index.add(matrix)
 
-        faiss.write_index(index, str(INDEX_PATH))
+        index_path = get_index_path('handbook', chunk_type.value)
+        chunks_path = get_chunks_path('handbook', chunk_type.value)
+
+        index_path.parent.mkdir(parents=True, exist_ok=True)
+        chunks_path.parent.mkdir(parents=True, exist_ok=True)
+        faiss.write_index(index, str(index_path))
         payload = {"model_id": model_id, "chunks": chunks}
-        CHUNKS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Saved {index.ntotal} vectors -> {INDEX_PATH}")
-        print(f"Saved {len(chunks)} chunks -> {CHUNKS_PATH}")
+        chunks_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Saved {index.ntotal} vectors -> {index_path}")
+        print(f"Saved {len(chunks)} chunks -> {chunks_path}")
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,6 @@
 from enum import StrEnum, auto
 from typing import List
+from pathlib import Path
 
 from chunkers.chunker import Chunker
 from chunkers.basic_chunker import BasicChunker
@@ -7,12 +8,21 @@ from chunkers.doc_chunker import DocChunker
 from chunkers.semantic_chunker import SemanticChunker
 from chunkers.sentence_chunker import SentenceChunker
 
+ROOT = Path(__file__).resolve().parent.parent
+
 """Chunk type enum"""
 class ChunkType(StrEnum):
     BASIC = auto()
     DOC = auto()
     SENTENCE = auto()
     SEMANTIC = auto()
+
+
+def get_index_path(name: str, type:str):
+    return ROOT / "data" / "indexes" / f"{name}_{type}.faiss"
+
+def get_chunks_path(name: str, type:str):
+    return ROOT / "data" / "chunks" / f"{name}_{type}.json"
 
 
 """Data chunk factory class for handling various chunk types"""

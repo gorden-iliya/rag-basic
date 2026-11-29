@@ -1,0 +1,252 @@
+[
+  {
+    "actual_answer": "benefits-and-perks.md",
+    "answer": "benefits-and-perks.md",
+    "question": "How many paid vacation days do full-time employees get per year?"
+  },
+  {
+    "actual_answer": "benefits-and-perks.md",
+    "answer": "benefits-and-perks.md",
+    "question": "What is the maximum number of vacation days I can keep in my vacation bank?"
+  },
+  {
+    "actual_answer": "benefits-and-perks.md",
+    "answer": "benefits-and-perks.md",
+    "question": "How much is the annual learning budget?"
+  },
+  {
+    "actual_answer": "benefits-and-perks.md",
+    "answer": "benefits-and-perks.md",
+    "question": "After how many years can I take a paid sabbatical, and how long is it?"
+  },
+  {
+    "actual_answer": "getting-started.md",
+    "answer": "getting-started.md",
+    "question": "What three things should my manager give me on my first day?"
+  },
+  {
+    "actual_answer": "getting-started.md",
+    "answer": "getting-started.md",
+    "question": "What should a new employee have completed by day 30?"
+  },
+  {
+    "actual_answer": "how-we-work.md",
+    "answer": "how-we-work.md",
+    "question": "What should I do if a Slack discussion with a coworker is getting heated?"
+  },
+  {
+    "actual_answer": "how-we-work.md",
+    "answer": "how-we-work.md",
+    "question": "What should a written decision record include?"
+  },
+  {
+    "actual_answer": "how-we-work.md",
+    "answer": "how-we-work.md",
+    "question": "How quickly am I expected to reply to normal internal messages?"
+  },
+  {
+    "actual_answer": "making-a-career.md",
+    "answer": "making-a-career.md",
+    "question": "In which months do formal written performance reviews happen?"
+  },
+  {
+    "actual_answer": "making-a-career.md",
+    "answer": "making-a-career.md",
+    "question": "When do approved promotions take effect?"
+  },
+  {
+    "actual_answer": "making-a-career.md",
+    "answer": "making-a-career.md",
+    "question": "How long do I need to be in my current role to be eligible for a promotion?"
+  },
+  {
+    "actual_answer": "making-a-career.md",
+    "answer": "making-a-career.md",
+    "question": "What should a promotion packet contain?"
+  },
+  {
+    "actual_answer": "managing-work-devices.md",
+    "answer": "managing-work-devices.md",
+    "question": "What should I do if my work laptop is stolen?"
+  },
+  {
+    "actual_answer": "managing-work-devices.md",
+    "answer": "managing-work-devices.md",
+    "question": "How often are company laptops refreshed?"
+  },
+  {
+    "actual_answer": "managing-work-devices.md",
+    "answer": "managing-work-devices.md",
+    "question": "Can I get local administrator rights on my work laptop?"
+  },
+  {
+    "actual_answer": "moonlighting.md",
+    "answer": "moonlighting.md",
+    "question": "Can I work part-time for another workflow automation company while employed at NovaOps?"
+  },
+  {
+    "actual_answer": "moonlighting.md",
+    "answer": "moonlighting.md",
+    "question": "When do I need to disclose paid side work?"
+  },
+  {
+    "actual_answer": "moonlighting.md",
+    "answer": "moonlighting.md",
+    "question": "Am I allowed to contribute to open-source projects on my personal time?"
+  },
+  {
+    "actual_answer": "our-internal-systems.md",
+    "answer": "our-internal-systems.md",
+    "question": "Which departments can get Salesforce access?"
+  },
+  {
+    "actual_answer": "our-internal-systems.md",
+    "answer": "our-internal-systems.md",
+    "question": "How often are access reviews performed for restricted systems?"
+  },
+  {
+    "actual_answer": "our-internal-systems.md",
+    "answer": "our-internal-systems.md",
+    "question": "What happens if a manager does not respond to an access review?"
+  },
+  {
+    "actual_answer": "our-rituals.md",
+    "answer": "our-rituals.md",
+    "question": "Who posts the weekly company update, and on which day?"
+  },
+  {
+    "actual_answer": "our-rituals.md",
+    "answer": "our-rituals.md",
+    "question": "How should recognition for good work be given at NovaOps?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "severance.md",
+    "question": "How many weeks of severance do I get after 3 completed years of service?"
+  },
+  {
+    "actual_answer": "severance.md",
+    "answer": "severance.md",
+    "question": "What is the maximum severance amount?"
+  },
+  {
+    "actual_answer": "severance.md",
+    "answer": "severance.md",
+    "question": "Is unused vacation paid out when my employment ends?"
+  },
+  {
+    "actual_answer": "stateFMLA.md",
+    "answer": "stateFMLA.md",
+    "question": "How many weeks of unpaid, job-protected leave can eligible US employees take?"
+  },
+  {
+    "actual_answer": "stateFMLA.md",
+    "answer": "stateFMLA.md",
+    "question": "How much notice should I give for foreseeable family or medical leave?"
+  },
+  {
+    "actual_answer": "stateFMLA.md",
+    "answer": "stateFMLA.md",
+    "question": "Is my manager allowed to ask about my medical diagnosis during leave?"
+  },
+  {
+    "actual_answer": "titles-for-programmers.md",
+    "answer": "titles-for-programmers.md",
+    "question": "What are the five levels on the software engineer title ladder?"
+  },
+  {
+    "actual_answer": "titles-for-designers.md",
+    "answer": "titles-for-designers.md",
+    "question": "What is the title for a D3 designer?"
+  },
+  {
+    "actual_answer": "titles-for-QA.md",
+    "answer": "titles-for-QA.md",
+    "question": "What is the title for a QA5 employee?"
+  },
+  {
+    "actual_answer": "titles-for-support.md",
+    "answer": "titles-for-support.md",
+    "question": "What is the title for an S5 support employee?"
+  },
+  {
+    "actual_answer": "titles-for-ops.md",
+    "answer": "titles-for-ops.md",
+    "question": "What does an O4 operations employee do?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "How many stock options do new NovaOps employees receive?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "What is the NovaOps dress code?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "What is the per diem for business travel at NovaOps?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "Who is the CEO of NovaOps?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "What is the salary range for an E3 Senior Software Engineer?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "Can I bring my dog to the NovaOps office?"
+  },
+  {
+    "actual_answer": "benefits-and-perks.md",
+    "answer": "no-content-found",
+    "question": "How many sick days do NovaOps employees get per year?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "How much bereavement leave does NovaOps offer?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "Does NovaOps offer relocation assistance for new hires?"
+  },
+  {
+    "actual_answer": "no-content-found",
+    "answer": "no-content-found",
+    "question": "When is the NovaOps annual holiday party?"
+  },
+  {
+    "actual_answer": "content-not-relevant",
+    "answer": "content-not-relevant",
+    "question": "hello"
+  },
+  {
+    "actual_answer": "content-not-relevant",
+    "answer": "content-not-relevant",
+    "question": "What's the weather in Tel Aviv today?"
+  },
+  {
+    "actual_answer": "content-not-relevant",
+    "answer": "content-not-relevant",
+    "question": "Tell me a joke"
+  },
+  {
+    "actual_answer": "content-not-relevant",
+    "answer": "content-not-relevant",
+    "question": "What is the capital of France?"
+  },
+  {
+    "actual_answer": "content-not-relevant",
+    "answer": "content-not-relevant",
+    "question": "How do I bake chocolate chip cookies?"
+  }
+]
