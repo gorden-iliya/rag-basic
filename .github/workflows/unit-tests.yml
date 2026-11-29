@@ -1,0 +1,46 @@
+name: Unit tests
+
+on:
+  # Run on every PR targeting main, so a failing test blocks the merge
+  pull_request:
+    branches: [main]
+  # Run again after the merge lands on main
+  push:
+    branches: [main]
+  # Allow running it manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel an older run of the same PR/branch when a new commit is pushed
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      # Unit tests mock Bedrock, so no AWS credentials or .env are needed
+      - name: Run unit tests
+        run: python -m pytest -v
