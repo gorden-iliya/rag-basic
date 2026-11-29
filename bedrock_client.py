@@ -15,7 +15,7 @@ EMBEDDING_DIM = 1024
 def _client():
     return boto3.client("bedrock-runtime", region_name=os.environ["AWS_REGION"])
 
-def converse(messages, system_prompt, tool_config=None):
+def converse(messages, system_prompt, tool_config=None, tool_choice=None):
     """One Converse round-trip with the chat model; returns the raw response."""
     kwargs = {
         "modelId": os.environ["BEDROCK_MODEL_ID"],
@@ -29,8 +29,7 @@ def converse(messages, system_prompt, tool_config=None):
 
     # Converse requires toolConfig on every call
     if tool_config:
-        # toolChoice "auto" lets the model decide
-        kwargs["toolConfig"] = {**tool_config, "toolChoice": {"auto": {}}}
+        kwargs["toolConfig"] = {**tool_config, "toolChoice": tool_choice or {"auto": {}}}
     return _client().converse(**kwargs)
 
 def embedding_model_id():
